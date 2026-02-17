@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OptiVoyage – Optimal Route</title>
+
+  <meta charset="utf-8" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h3 style="text-align:center;">Optimal Ship Route</h3>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // 1️⃣ Initialize map
+  const map = L.map('map').setView([10, 75], 5);
+
+  // 2️⃣ Map tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  // 3️⃣ Fetch optimal route from backend
+  fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({})
+  })
+  .then(response => response.json())
+  .then(data => {
+    const route = data.map(p => [p.latitude, p.longitude]);
+
+    // 4️⃣ Draw route
+    L.polyline(route, { color: 'blue', weight: 4 }).addTo(map);
+
+    // 5️⃣ Zoom to route
+    map.fitBounds(route);
+  })
+  .catch(err => console.error(err));
+</script>
+
+</body>
+</html>

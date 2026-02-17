@@ -6,8 +6,8 @@ import {AuthProvider} from './authContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
+
       <App/>
-    </AuthProvider>
+
   </StrictMode>,
 )
